@@ -46,11 +46,11 @@
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
   .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;}
   .logo span{color:var(--gray);}
-  .navlinks{display:flex;gap:28px;font-size:13px;font-weight:500;color:var(--ink-soft);}
-  .navlinks a{transition:color .2s;}
+  .navlinks{display:flex;gap:22px;font-size:12.5px;font-weight:500;color:var(--ink-soft);flex-wrap:wrap;}
+  .navlinks a{transition:color .2s;white-space:nowrap;}
   .navlinks a:hover{color:var(--ink);}
   .navlinks{display:none;}
-  @media(min-width:820px){.navlinks{display:flex;}}
+  @media(min-width:960px){.navlinks{display:flex;}}
 
   /* ---------- hero ---------- */
   .hero{
@@ -123,7 +123,7 @@
   }
   .section-head p{
     color:var(--ink-soft);
-    max-width:520px;
+    max-width:560px;
     margin-top:14px;
     font-size:15px;
   }
@@ -240,6 +240,32 @@
   .portal .pname{font-size:19px;font-weight:600;font-family:'Space Grotesk',sans-serif;}
   .portal .pdesc{font-size:13.5px;color:var(--ink-soft);margin-top:4px;max-width:520px;}
 
+  /* ---------- pro tips ---------- */
+  .tips{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-bottom:60px;
+  }
+  .tip{
+    background:var(--white);
+    padding:30px;
+    opacity:0;transform:translateY(20px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .tip.in{opacity:1;transform:translateY(0);}
+  .tip .ticon{
+    width:34px;height:34px;border-radius:50%;
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    margin-bottom:18px;
+  }
+  .tip h4{font-size:16px;font-weight:600;margin-bottom:8px;}
+  .tip p{font-size:13.5px;color:var(--ink-soft);}
+
   /* ---------- footer ---------- */
   footer{
     padding:70px 0 40px;
@@ -268,9 +294,11 @@
     <div class="navlinks">
       <a href="#us">US</a>
       <a href="#uk">UK</a>
-      <a href="#talent">Talent Cos</a>
+      <a href="#talent">Vetting Networks</a>
+      <a href="#agencies">Agencies</a>
       <a href="#pk">Pakistan</a>
       <a href="#portals">Portals</a>
+      <a href="#tips">Pro-Tips</a>
       <a href="#strategy">Strategy</a>
     </div>
   </div>
@@ -282,9 +310,9 @@
     <h1>Companies worth<br><em>a cold email.</em></h1>
     <p class="lead">Ek jagah par woh sari US, UK, aur global companies jo remote ya permanent frontend/full-stack developers hire karti hain — apply karne se pehle target set karein.</p>
     <div class="hero-stats">
-      <div class="stat"><div class="num">14</div><div class="lbl">Companies listed</div></div>
-      <div class="stat"><div class="num">3</div><div class="lbl">Regions covered</div></div>
-      <div class="stat"><div class="num">5</div><div class="lbl">Direct job portals</div></div>
+      <div class="stat"><div class="num">40+</div><div class="lbl">Companies listed</div></div>
+      <div class="stat"><div class="num">3</div><div class="lbl">Tiers by pay-scale</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">Direct job portals</div></div>
     </div>
   </div>
   <div class="scroll-cue"><span class="line"></span> scroll</div>
@@ -379,39 +407,177 @@
 <section id="talent">
   <div class="wrap">
     <div class="section-head">
-      <span class="tag">03 — MODEL</span>
-      <h2>Global Talent Providers</h2>
-      <p>Ek baar vetting clear karein, phir permanent full-time ek project par bithaya jata hai.</p>
+      <span class="tag">03 — TIER 1 · HIGHEST PAYING</span>
+      <h2>Specialized Remote Vetting Networks</h2>
+      <p>Direct US/UK companies ke liye full-time permanent developers hire karte hain. Basic entry-level pay hi $2,000–$2,500+ se shuru hoti hai.</p>
     </div>
     <div class="grid">
 
       <div class="card">
-        <div class="idx">TALENT / 01</div>
+        <div class="idx">TIER1 / 01</div>
         <h3>Turing</h3>
-        <div class="row">Coding test + automated vetting → Silicon Valley companies ke sath <b>long-term permanent</b> job.</div>
-        <div class="salary">$2,000 – $4,500+ / month</div>
+        <div class="row">Silicon Valley ki elite companies ke sath <b>long-term matching</b>. React & Next.js ke hazaron permanent roles.</div>
         <div class="actions">
           <a class="btn solid" href="https://www.turing.com/jobs" target="_blank">Apply ↗</a>
         </div>
       </div>
 
       <div class="card">
-        <div class="idx">TALENT / 02</div>
+        <div class="idx">TIER1 / 02</div>
         <h3>Remotebase</h3>
-        <div class="row">Pakistani full-stack/frontend devs ko US startups ke sath <b>permanent</b> align karte hain. Apni payroll — timely pay.</div>
-        <div class="salary">$1,800 – $3,500+ / month</div>
+        <div class="row">Pakistani <b>MERN & Next.js</b> developers ko US startups ke sath permanent remote alignment. Test dena hota hai.</div>
         <div class="actions">
           <a class="btn solid" href="https://remotebase.com/jobs/full-stack-developer-jobs" target="_blank">Apply ↗</a>
         </div>
       </div>
 
       <div class="card">
-        <div class="idx">TALENT / 03</div>
+        <div class="idx">TIER1 / 03</div>
+        <h3>Crossover</h3>
+        <div class="row">Duniya ka high-paying platform — top talent full-time. React devs ke starting packages <b>$30,000/year</b> se shuru.</div>
+        <div class="salary">~$2,500/month starting</div>
+        <div class="actions">
+          <a class="btn solid" href="https://www.crossover.com/" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER1 / 04</div>
+        <h3>Arc.dev</h3>
+        <div class="row">Next.js & Supabase stack ki globally specialized jobs. Filter mein "Full-Time" lazmi tick karein.</div>
+        <div class="actions">
+          <a class="btn solid" href="https://arc.dev/remote-jobs/full-stack" target="_blank">Register ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER1 / 05</div>
+        <h3>Proxify AB</h3>
+        <div class="row">European clients ke sath <b>permanent contracts</b>. React/Next.js stack par regular monthly matching.</div>
+        <div class="actions">
+          <a class="btn solid" href="https://proxify.io/" target="_blank">Apply ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER1 / 06</div>
+        <h3>Truelogic Software</h3>
+        <div class="row">Global software team augmentation network — worldwide Next.js developers ko permanently payroll par rakhta hai.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://truelogicsoftware.com/" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER1 / 07</div>
+        <h3>Ruby Labs</h3>
+        <div class="row">Next.js & dynamic database systems (MongoDB/Supabase) par digital products banate hain — permanent engineering teams hire.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://rubylabs.com/" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER1 / 08</div>
+        <h3>G2i Inc</h3>
+        <div class="row"><b>React, Next.js, React Native</b> developers ke liye duniya ka sab se behtareen specialized full-time portal.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://www.g2i.co/" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="agencies">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">04 — TIER 2 · PERMANENT CONTRACTS</span>
+      <h2>Premium Global Web & Product Agencies</h2>
+      <p>Global clients ke products par 40 hours/week ke mutabiq full-time developers ko dollar payout deti hain.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="idx">TIER2 / 01</div>
+        <h3>Vercel</h3>
+        <div class="row">Next.js banane wali <b>sarkaari company</b> khud. Hybrid/remote React & Next.js experts ko bada monthly budget.</div>
+        <div class="actions">
+          <a class="btn solid" href="https://vercel.com/careers" target="_blank">Jobs Board ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER2 / 02</div>
+        <h3>Better Stack</h3>
+        <div class="row">European/US startup, dev tools banata hai. Full-stack backend & frontend engineers ko monthly matching payroll.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://betterstack.com/careers" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER2 / 03</div>
+        <h3>Aptible</h3>
+        <div class="row">US-based high-growth web platform. Frontend-leaning full-stack (Next.js/React) engineer — <b>$2,000+</b> se zyada.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://www.aptible.com/careers" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER2 / 04</div>
+        <h3>Clevertech</h3>
+        <div class="row">100% remote global digital agency. Modern architectures (Supabase/Next.js) par full-time dev teams.</div>
+        <div class="actions">
+          <a class="btn solid" href="https://www.clevertech.biz/careers" target="_blank">Careers ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER2 / 05</div>
         <h3>BairesDev</h3>
-        <div class="row">Duniya ki sab se badi software outsourcing companies mein se ek. Fortune 500 projects par <b>2–3+ saal</b> permanent contracts.</div>
+        <div class="row">Duniya ki fastest growing agency — Pakistani engineers ko <b>multi-year full-time</b> contracts par regular pay.</div>
         <div class="salary">$2,500 – $5,000+ / month</div>
         <div class="actions">
-          <a class="btn ghost" href="https://www.bairesdev.com/" target="_blank">Website ↗</a>
+          <a class="btn solid" href="https://www.bairesdev.com/" target="_blank">Job Openings ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER2 / 06</div>
+        <h3>Jamloop</h3>
+        <div class="row">Dynamic streaming & web platforms ke liye Next.js frontend engineers — heavy packages, flat monthly positions.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://jamloop.com/" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER2 / 07</div>
+        <h3>TechBiz Global GmbH</h3>
+        <div class="row">Global AI-assisted web platforms & React application products ke liye remote global resource setups.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://techbizglobal.com/" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER2 / 08</div>
+        <h3>Stellic</h3>
+        <div class="row">US & Pakistan based software company — React/Next.js frameworks par custom platforms, permanent devs hire.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://www.stellic.com/careers" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER2 / 09</div>
+        <h3>Creative Chaos</h3>
+        <div class="row">Leading local agency — US clients ke data products par Node/React/MongoDB scale devs, heavy permanent packages.</div>
+        <div class="actions">
+          <a class="btn solid" href="https://www.creativechaos.studio/careers" target="_blank">Careers ↗</a>
         </div>
       </div>
 
@@ -422,16 +588,16 @@
 <section id="pk">
   <div class="wrap">
     <div class="section-head">
-      <span class="tag">04 — REGION</span>
-      <h2>Pakistan-Registered Multinationals</h2>
-      <p>Proper employment contract, monthly salary slip, provident fund, medical — clients international.</p>
+      <span class="tag">05 — TIER 3 · ENTERPRISE LEVEL</span>
+      <h2>Top Pakistani Tech Giants</h2>
+      <p>Pakistan mein register, zero freelancing risk, health insurance, bonuses, guaranteed timely multi-lac salaries.</p>
     </div>
     <div class="grid">
 
       <div class="card">
-        <div class="idx">PK / 01</div>
+        <div class="idx">TIER3 / 01</div>
         <h3>Systems Limited</h3>
-        <div class="row">Pakistan ki sab se badi/purani tech company. Hazaron permanent web dev positions, international clients.</div>
+        <div class="row">Pakistan ki IT exports leader. International product modules par Next.js/React/Mongo — standard monthly scale.</div>
         <div class="salary">5–12+ Lac PKR / month</div>
         <div class="actions">
           <a class="btn solid" href="https://www.systemsltd.com/careers" target="_blank">Careers ↗</a>
@@ -439,22 +605,112 @@
       </div>
 
       <div class="card">
-        <div class="idx">PK / 02</div>
-        <h3>Contour Software</h3>
-        <div class="row">Constellation Software (Canada) ka offshore office. Acquired products ka <b>lifetime maintenance</b> — jobs 100% permanent.</div>
-        <div class="salary">High market-matching pay</div>
+        <div class="idx">TIER3 / 02</div>
+        <h3>Arbisoft</h3>
+        <div class="row">Pakistan ka behtareen culture aur heavy compensation. Global web products par MERN/Next.js devs onboard.</div>
+        <div class="salary">4–10+ Lac PKR / month</div>
         <div class="actions">
-          <a class="btn solid" href="https://contour-software.com/careers/" target="_blank">Careers ↗</a>
+          <a class="btn ghost" href="https://arbisoft.com/careers" target="_blank">Careers ↗</a>
         </div>
       </div>
 
       <div class="card">
-        <div class="idx">PK / 03</div>
-        <h3>Arbisoft</h3>
-        <div class="row">Behtareen software houses mein se ek — best growth & culture. edX jaisi global tech ke sath direct long-term partners.</div>
-        <div class="salary">4–10+ Lac PKR / month</div>
+        <div class="idx">TIER3 / 03</div>
+        <h3>Contour Software</h3>
+        <div class="row">Canada (Constellation) ka main product code <b>lifetime maintenance</b> hub — permanent security + heavy allowances.</div>
         <div class="actions">
-          <a class="btn ghost" href="https://arbisoft.com/careers" target="_blank">Careers ↗</a>
+          <a class="btn solid" href="https://contour-software.com/careers/" target="_blank">Hub Portal ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER3 / 04</div>
+        <h3>10Pearls</h3>
+        <div class="row">Washington DC HQ, backend delivery hub Karachi/Lahore/Islamabad mein. Senior devs araam se <b>6 Lac+ PKR</b> hit karte hain.</div>
+        <div class="salary">6+ Lac PKR / month</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://10pearls.com/careers/" target="_blank">Careers ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER3 / 05</div>
+        <h3>Confiz</h3>
+        <div class="row">Leading digital technology company — massive custom web apps ke liye Frontend Engineers (React/Next.js) hire.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://confiz.com/careers/" target="_blank">Careers ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER3 / 06</div>
+        <h3>CareCloud (MTBC)</h3>
+        <div class="row">Healthcare solutions developer — complex enterprise web designs/interfaces, scalable React applications.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://www.carecloud.com/careers/" target="_blank">Careers ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER3 / 07</div>
+        <h3>DiveDeepAI</h3>
+        <div class="row">Next-gen software house — AI integrations & data structures. Full-stack MERN/Next.js devs long-term payroll.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://divedeepai.com/" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER3 / 08</div>
+        <h3>Phaedra Solutions</h3>
+        <div class="row">Lahore based premier web design & software production hub — remote client structures par JS architectures.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://phaedrasolutions.com/careers" target="_blank">Careers ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER3 / 09</div>
+        <h3>Exora Software House</h3>
+        <div class="row">International outsourced projects — reliable cloud software engineering boutique, solid USD-matched scale.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://exorasoftware.com/" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER3 / 10</div>
+        <h3>Xavor Corporation</h3>
+        <div class="row">US matching data processing operations framework — permanent local tech setups, solid base salary updates.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://www.xavor.com/careers/" target="_blank">Careers ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER3 / 11</div>
+        <h3>PanaceaLogics</h3>
+        <div class="row">Scalable app dev & interface programming (React Native/React/MongoDB) — cross-platform dynamic full-time scale.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://panacealogics.com/" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER3 / 12</div>
+        <h3>Tech Solutions Pro</h3>
+        <div class="row">Custom client automation frameworks & database configuration management — permanent engineering positions.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://techsolutionspro.com/" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TIER3 / 13</div>
+        <h3>Red Star Technologies</h3>
+        <div class="row">Custom cloud-native architecture solutions — core full-stack (Next.js/Node/MongoDB) devs, regular employment.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://redstartech.com/" target="_blank">Website ↗</a>
         </div>
       </div>
 
@@ -465,7 +721,7 @@
 <section id="portals">
   <div class="wrap">
     <div class="section-head">
-      <span class="tag">05 — DIRECT</span>
+      <span class="tag">06 — DIRECT</span>
       <h2>Direct Remote Job Portals</h2>
       <p>"Full-Time" + "Remote" filter lagakar directly apply karein.</p>
     </div>
@@ -473,7 +729,7 @@
       <div class="portal">
         <div>
           <div class="pname">We Work Remotely</div>
-          <div class="pdesc">Coding jobs mein se 90% permanent roles hote hain jo remote workers dhoondh rahe hote hain.</div>
+          <div class="pdesc">Coding jobs mein se 90% permanent roles hote hain jo remote workers dhoondh rahe hote hain. Rozana subah "Worldwide / Anywhere" filter check karein.</div>
         </div>
         <a class="btn solid" href="https://weworkremotely.com/categories/remote-full-stack-programming-jobs" target="_blank">Open jobs ↗</a>
       </div>
@@ -488,10 +744,32 @@
   </div>
 </section>
 
+<section id="tips">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">07 — CHECKLIST</span>
+      <h2>Pro-Tips: $2,000+ Permanent Job Crack Karne Ke Liye</h2>
+      <p>In do cheezon par consistently kaam karo, application quality khud badh jayegi.</p>
+    </div>
+    <div class="tips">
+      <div class="tip">
+        <div class="ticon">01</div>
+        <h4>Supabase Portfolio Build Karein</h4>
+        <p>Supabase ka real-time engine aur edge functions use kar ke ek solid live SaaS dashboard project portfolio mein add karein — international clients custom auth aur database scaling par ye framework bohot pasand karte hain.</p>
+      </div>
+      <div class="tip">
+        <div class="ticon">02</div>
+        <h4>WWR Filter Check</h4>
+        <p>Rozana morning We Work Remotely ke Next.js jobs section khol kar "Worldwide / Anywhere in the World" filter lagakar application drop kiya karein.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="strategy" id="strategy">
   <div class="wrap">
     <div class="section-head">
-      <span class="tag">06 — PROCESS</span>
+      <span class="tag">08 — PROCESS</span>
       <h2>Permanent Job Clear Karne Ki Strategy</h2>
       <p>In roles ka interview process teen steps par mushtamil hota hai.</p>
     </div>
@@ -538,7 +816,7 @@
     });
   },{threshold:0.15});
 
-  document.querySelectorAll('.card, .step, .portal').forEach(el=>io.observe(el));
+  document.querySelectorAll('.card, .step, .portal, .tip').forEach(el=>io.observe(el));
 </script>
 
 </body>
