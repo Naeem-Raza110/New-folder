@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Targets 2026 — Remote & Permanent Web Dev Roles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --off:#fafaf9;
+    --panel:#f2f1ef;
+    --line:#e4e2de;
+    --ink:#181816;
+    --ink-soft:#59564f;
+    --gray:#8b887f;
+    --accent:#1f1f1d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--off);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* ---------- layout helpers ---------- */
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  section{position:relative;}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(250,250,249,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;}
+  .logo span{color:var(--gray);}
+  .navlinks{display:flex;gap:28px;font-size:13px;font-weight:500;color:var(--ink-soft);}
+  .navlinks a{transition:color .2s;}
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks{display:none;}
+  @media(min-width:820px){.navlinks{display:flex;}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding-top:64px;
+    position:relative;
+  }
+  .hero .wrap{width:100%;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+    padding:6px 12px;border-radius:100px;
+    margin-bottom:28px;
+    background:var(--white);
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:#3a9c5f;display:inline-block;}
+  .hero h1{
+    font-size:clamp(40px,7vw,84px);
+    font-weight:700;
+    line-height:0.98;
+    max-width:900px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--gray);
+  }
+  .hero p.lead{
+    max-width:560px;
+    font-size:17px;
+    color:var(--ink-soft);
+    margin-top:26px;
+  }
+  .hero-stats{
+    display:flex;gap:0;
+    margin-top:56px;
+    border-top:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .stat{
+    padding:20px 32px 0 0;
+    margin-right:32px;
+    border-right:1px solid var(--line);
+    min-width:120px;
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;}
+  .stat .lbl{font-size:12px;color:var(--gray);margin-top:4px;}
+  .scroll-cue{
+    position:absolute;bottom:36px;left:32px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gray);
+    display:flex;align-items:center;gap:10px;
+  }
+  .scroll-cue .line{width:32px;height:1px;background:var(--gray);animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+  /* ---------- section headers ---------- */
+  .section-head{
+    padding:110px 0 48px;
+  }
+  .section-head .tag{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gray);
+    display:block;margin-bottom:14px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,4.2vw,46px);
+    font-weight:600;
+  }
+  .section-head p{
+    color:var(--ink-soft);
+    max-width:520px;
+    margin-top:14px;
+    font-size:15px;
+  }
+
+  /* ---------- cards grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-bottom:60px;
+  }
+  .card{
+    background:var(--white);
+    padding:32px;
+    display:flex;flex-direction:column;
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .card.in{opacity:1;transform:translateY(0);}
+  .card .idx{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gray);
+    margin-bottom:16px;
+  }
+  .card h3{font-size:20px;font-weight:600;margin-bottom:12px;}
+  .card .row{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+    padding-left:14px;
+    position:relative;
+  }
+  .card .row::before{
+    content:'';
+    position:absolute;left:0;top:7px;
+    width:4px;height:4px;border-radius:50%;
+    background:var(--gray);
+  }
+  .card .row b{color:var(--ink);font-weight:600;}
+  .card .salary{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--accent);
+    margin-top:6px;
+    margin-bottom:10px;
+  }
+  .card .actions{
+    margin-top:auto;
+    padding-top:20px;
+    display:flex;gap:10px;flex-wrap:wrap;
+  }
+  .btn{
+    font-size:12.5px;font-weight:600;
+    padding:9px 16px;
+    border-radius:6px;
+    border:1px solid var(--ink);
+    transition:all .2s;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .btn.solid{background:var(--ink);color:var(--white);}
+  .btn.solid:hover{background:#000;}
+  .btn.ghost{background:transparent;color:var(--ink);}
+  .btn.ghost:hover{background:var(--panel);}
+
+  /* ---------- strategy section ---------- */
+  .strategy{
+    background:var(--ink);
+    color:var(--off);
+    padding:100px 0;
+    margin-top:40px;
+  }
+  .strategy .section-head .tag{color:#8a8a86;}
+  .strategy .section-head p{color:#b8b6b0;}
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.12);
+  }
+  .step{
+    background:var(--ink);
+    padding:36px 30px;
+    opacity:0;transform:translateY(20px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .step.in{opacity:1;transform:translateY(0);}
+  .step .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:38px;font-weight:700;
+    color:#4a4a46;
+    margin-bottom:16px;
+  }
+  .step h4{font-size:17px;font-weight:600;margin-bottom:10px;}
+  .step p{font-size:13.5px;color:#b8b6b0;}
+
+  /* ---------- portals list ---------- */
+  .portal-list{
+    display:flex;flex-direction:column;
+    border-top:1px solid var(--line);
+    margin-bottom:60px;
+  }
+  .portal{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:26px 0;
+    border-bottom:1px solid var(--line);
+    opacity:0;transform:translateX(-16px);
+    transition:opacity .6s ease, transform .6s ease;
+    flex-wrap:wrap;gap:12px;
+  }
+  .portal.in{opacity:1;transform:translateX(0);}
+  .portal .pname{font-size:19px;font-weight:600;font-family:'Space Grotesk',sans-serif;}
+  .portal .pdesc{font-size:13.5px;color:var(--ink-soft);margin-top:4px;max-width:520px;}
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:70px 0 40px;
+    border-top:1px solid var(--line);
+  }
+  footer .foot-top{
+    display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;
+    margin-bottom:40px;
+  }
+  footer h3{font-size:26px;font-weight:600;max-width:420px;}
+  footer .fright{font-size:13px;color:var(--gray);text-align:right;}
+  footer .bottom{
+    font-size:12px;color:var(--gray);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    padding-top:24px;border-top:1px solid var(--line);
+  }
+
+  ::selection{background:var(--ink);color:var(--off);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Target<span>List_</span></div>
+    <div class="navlinks">
+      <a href="#us">US</a>
+      <a href="#uk">UK</a>
+      <a href="#talent">Talent Cos</a>
+      <a href="#pk">Pakistan</a>
+      <a href="#portals">Portals</a>
+      <a href="#strategy">Strategy</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> 2026 outreach list — updated</div>
+    <h1>Companies worth<br><em>a cold email.</em></h1>
+    <p class="lead">Ek jagah par woh sari US, UK, aur global companies jo remote ya permanent frontend/full-stack developers hire karti hain — apply karne se pehle target set karein.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">14</div><div class="lbl">Companies listed</div></div>
+      <div class="stat"><div class="num">3</div><div class="lbl">Regions covered</div></div>
+      <div class="stat"><div class="num">5</div><div class="lbl">Direct job portals</div></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="line"></span> scroll</div>
+</section>
+
+<section id="us">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">01 — REGION</span>
+      <h2>United States</h2>
+      <p>Small-to-mid agencies jo aksar remote aur junior-level web developers hire karte hain.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="idx">US / 01</div>
+        <h3>Acme Tools</h3>
+        <div class="row">E-commerce website management aur frontend web development.</div>
+        <div class="row">Aksar remote aur <b>junior-level</b> developers hire karte hain.</div>
+        <div class="actions">
+          <a class="btn solid" href="https://www.acmetools.com/" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">US / 02</div>
+        <h3>Moonlake AI</h3>
+        <div class="row">Industrial aur robotics tech websites ka frontend redesign.</div>
+        <div class="row">Frontend web developers ki zaroorat rehti hai.</div>
+        <div class="actions">
+          <a class="btn solid" href="https://moonlakeai.com/" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">US / 03</div>
+        <h3>Digital Elements, LLC</h3>
+        <div class="row">Regular agency — responsive web dev, local business sites.</div>
+        <div class="row"><b>Entry-level / Junior</b> web developers kasrat se hire.</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://www.linkedin.com/jobs/remote-web-developer-jobs" target="_blank">Search jobs ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="uk">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">02 — REGION</span>
+      <h2>United Kingdom</h2>
+      <p>Shopify, digital agency aur WordPress-focused studios — remote-friendly roles.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="idx">UK / 01</div>
+        <h3>The Barn Agency</h3>
+        <div class="row">Fast-growing <b>Shopify</b> web agency — eCommerce builds & optimization.</div>
+        <div class="row">Remote web developers aur designers hire karte hain.</div>
+        <div class="actions">
+          <a class="btn solid" href="https://thebarn.agency/" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">UK / 02</div>
+        <h3>Alchemy Digital</h3>
+        <div class="row">London-based digital agency — design & deployment of apps.</div>
+        <div class="row">Full-stack aur frontend developers hire karte hain.</div>
+        <div class="actions">
+          <a class="btn solid" href="https://alchemy.digital/" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">UK / 03</div>
+        <h3>Web Design and SEO Company Ltd</h3>
+        <div class="row">Small-scale — WordPress, Divi builder, business websites.</div>
+        <div class="row">Training + hire karte hain WordPress/custom themes par.</div>
+        <div class="actions">
+          <a class="btn solid" href="https://webdesignandseocompany.co.uk/careers" target="_blank">Careers ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="talent">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">03 — MODEL</span>
+      <h2>Global Talent Providers</h2>
+      <p>Ek baar vetting clear karein, phir permanent full-time ek project par bithaya jata hai.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="idx">TALENT / 01</div>
+        <h3>Turing</h3>
+        <div class="row">Coding test + automated vetting → Silicon Valley companies ke sath <b>long-term permanent</b> job.</div>
+        <div class="salary">$2,000 – $4,500+ / month</div>
+        <div class="actions">
+          <a class="btn solid" href="https://www.turing.com/jobs" target="_blank">Apply ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TALENT / 02</div>
+        <h3>Remotebase</h3>
+        <div class="row">Pakistani full-stack/frontend devs ko US startups ke sath <b>permanent</b> align karte hain. Apni payroll — timely pay.</div>
+        <div class="salary">$1,800 – $3,500+ / month</div>
+        <div class="actions">
+          <a class="btn solid" href="https://remotebase.com/jobs/full-stack-developer-jobs" target="_blank">Apply ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">TALENT / 03</div>
+        <h3>BairesDev</h3>
+        <div class="row">Duniya ki sab se badi software outsourcing companies mein se ek. Fortune 500 projects par <b>2–3+ saal</b> permanent contracts.</div>
+        <div class="salary">$2,500 – $5,000+ / month</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://www.bairesdev.com/" target="_blank">Website ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="pk">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">04 — REGION</span>
+      <h2>Pakistan-Registered Multinationals</h2>
+      <p>Proper employment contract, monthly salary slip, provident fund, medical — clients international.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="idx">PK / 01</div>
+        <h3>Systems Limited</h3>
+        <div class="row">Pakistan ki sab se badi/purani tech company. Hazaron permanent web dev positions, international clients.</div>
+        <div class="salary">5–12+ Lac PKR / month</div>
+        <div class="actions">
+          <a class="btn solid" href="https://www.systemsltd.com/careers" target="_blank">Careers ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">PK / 02</div>
+        <h3>Contour Software</h3>
+        <div class="row">Constellation Software (Canada) ka offshore office. Acquired products ka <b>lifetime maintenance</b> — jobs 100% permanent.</div>
+        <div class="salary">High market-matching pay</div>
+        <div class="actions">
+          <a class="btn solid" href="https://contour-software.com/careers/" target="_blank">Careers ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="idx">PK / 03</div>
+        <h3>Arbisoft</h3>
+        <div class="row">Behtareen software houses mein se ek — best growth & culture. edX jaisi global tech ke sath direct long-term partners.</div>
+        <div class="salary">4–10+ Lac PKR / month</div>
+        <div class="actions">
+          <a class="btn ghost" href="https://arbisoft.com/careers" target="_blank">Careers ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="portals">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">05 — DIRECT</span>
+      <h2>Direct Remote Job Portals</h2>
+      <p>"Full-Time" + "Remote" filter lagakar directly apply karein.</p>
+    </div>
+    <div class="portal-list">
+      <div class="portal">
+        <div>
+          <div class="pname">We Work Remotely</div>
+          <div class="pdesc">Coding jobs mein se 90% permanent roles hote hain jo remote workers dhoondh rahe hote hain.</div>
+        </div>
+        <a class="btn solid" href="https://weworkremotely.com/categories/remote-full-stack-programming-jobs" target="_blank">Open jobs ↗</a>
+      </div>
+      <div class="portal">
+        <div>
+          <div class="pname">Arc.dev</div>
+          <div class="pdesc">Full-Time filter select karein — global companies direct monthly remote package offer karti hain.</div>
+        </div>
+        <a class="btn solid" href="https://arc.dev/remote-jobs/full-stack" target="_blank">Open jobs ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strategy" id="strategy">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">06 — PROCESS</span>
+      <h2>Permanent Job Clear Karne Ki Strategy</h2>
+      <p>In roles ka interview process teen steps par mushtamil hota hai.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h4>Online Coding Test</h4>
+        <p>HackerRank ya LeetCode par logical/algorithm-based test hota hai.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h4>Technical Live Interview</h4>
+        <p>Live screen-share ke sath code likhwaya jata hai, ya stack (React/Node.js/Laravel) par sawal poochhe jate hain.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h4>HR / Culture Fit Round</h4>
+        <p>Communication aur remote kaam karne ki capacity check ki jati hai.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <h3>Apply karne se pehle, resume aur portfolio ready rakhein.</h3>
+      <div class="fright">List last updated<br>July 2026</div>
+    </div>
+    <div class="bottom">
+      <span>Personal outreach reference — direct research se compiled.</span>
+      <span>© 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:0.15});
+
+  document.querySelectorAll('.card, .step, .portal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
