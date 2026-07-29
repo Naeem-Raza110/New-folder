@@ -1,1092 +1,1931 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Job Targets 2026 — Remote & Permanent Web Dev Roles</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --white:#ffffff;
-    --off:#fafaf9;
-    --panel:#f2f1ef;
-    --line:#e4e2de;
-    --ink:#181816;
-    --ink-soft:#59564f;
-    --gray:#8b887f;
-    --accent:#1f1f1d;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--off);
-    color:var(--ink);
-    font-family:'Inter',sans-serif;
-    line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;}
-  a{color:inherit;text-decoration:none;}
-  .mono{font-family:'JetBrains Mono',monospace;}
-
-  /* ---------- layout helpers ---------- */
-  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
-  section{position:relative;}
-
-  /* ---------- nav ---------- */
-  nav{
-    position:fixed;top:0;left:0;right:0;z-index:100;
-    background:rgba(250,250,249,0.85);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
-  .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;}
-  .logo span{color:var(--gray);}
-  .navlinks{display:flex;gap:22px;font-size:12.5px;font-weight:500;color:var(--ink-soft);flex-wrap:wrap;}
-  .navlinks a{transition:color .2s;white-space:nowrap;}
-  .navlinks a:hover{color:var(--ink);}
-  .navlinks{display:none;}
-  @media(min-width:960px){.navlinks{display:flex;}}
-
-  /* ---------- hero ---------- */
-  .hero{
-    min-height:100vh;
-    display:flex;flex-direction:column;justify-content:center;
-    padding-top:64px;
-    position:relative;
-  }
-  .hero .wrap{width:100%;}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    font-family:'JetBrains Mono',monospace;font-size:12px;
-    color:var(--ink-soft);
-    border:1px solid var(--line);
-    padding:6px 12px;border-radius:100px;
-    margin-bottom:28px;
-    background:var(--white);
-  }
-  .dot{width:6px;height:6px;border-radius:50%;background:#3a9c5f;display:inline-block;}
-  .hero h1{
-    font-size:clamp(40px,7vw,84px);
-    font-weight:700;
-    line-height:0.98;
-    max-width:900px;
-  }
-  .hero h1 em{
-    font-style:normal;
-    color:var(--gray);
-  }
-  .hero p.lead{
-    max-width:560px;
-    font-size:17px;
-    color:var(--ink-soft);
-    margin-top:26px;
-  }
-  .hero-stats{
-    display:flex;gap:0;
-    margin-top:56px;
-    border-top:1px solid var(--line);
-    flex-wrap:wrap;
-  }
-  .stat{
-    padding:20px 32px 0 0;
-    margin-right:32px;
-    border-right:1px solid var(--line);
-    min-width:120px;
-  }
-  .stat:last-child{border-right:none;}
-  .stat .num{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;}
-  .stat .lbl{font-size:12px;color:var(--gray);margin-top:4px;}
-  .scroll-cue{
-    position:absolute;bottom:36px;left:32px;
-    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gray);
-    display:flex;align-items:center;gap:10px;
-  }
-  .scroll-cue .line{width:32px;height:1px;background:var(--gray);animation:pulse 1.8s infinite;}
-  @keyframes pulse{0%,100%{opacity:.3;}50%{opacity:1;}}
-
-  /* ---------- section headers ---------- */
-  .section-head{
-    padding:110px 0 48px;
-  }
-  .section-head .tag{
-    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gray);
-    display:block;margin-bottom:14px;
-  }
-  .section-head h2{
-    font-size:clamp(28px,4.2vw,46px);
-    font-weight:600;
-  }
-  .section-head p{
-    color:var(--ink-soft);
-    max-width:560px;
-    margin-top:14px;
-    font-size:15px;
-  }
-
-  /* ---------- cards grid ---------- */
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:1px;
-    background:var(--line);
-    border:1px solid var(--line);
-    margin-bottom:60px;
-  }
-  .card{
-    background:var(--white);
-    padding:32px;
-    display:flex;flex-direction:column;
-    opacity:0;
-    transform:translateY(24px);
-    transition:opacity .6s ease, transform .6s ease;
-  }
-  .card.in{opacity:1;transform:translateY(0);}
-  .card .idx{
-    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gray);
-    margin-bottom:16px;
-  }
-  .card h3{font-size:20px;font-weight:600;margin-bottom:12px;}
-  .card .row{
-    font-size:13.5px;
-    color:var(--ink-soft);
-    margin-bottom:10px;
-    padding-left:14px;
-    position:relative;
-  }
-  .card .row::before{
-    content:'';
-    position:absolute;left:0;top:7px;
-    width:4px;height:4px;border-radius:50%;
-    background:var(--gray);
-  }
-  .card .row b{color:var(--ink);font-weight:600;}
-  .card .salary{
-    font-family:'JetBrains Mono',monospace;
-    font-size:13px;
-    color:var(--accent);
-    margin-top:6px;
-    margin-bottom:10px;
-  }
-  .card .actions{
-    margin-top:auto;
-    padding-top:20px;
-    display:flex;gap:10px;flex-wrap:wrap;
-  }
-  .btn{
-    font-size:12.5px;font-weight:600;
-    padding:9px 16px;
-    border-radius:6px;
-    border:1px solid var(--ink);
-    transition:all .2s;
-    display:inline-flex;align-items:center;gap:6px;
-  }
-  .btn.solid{background:var(--ink);color:var(--white);}
-  .btn.solid:hover{background:#000;}
-  .btn.ghost{background:transparent;color:var(--ink);}
-  .btn.ghost:hover{background:var(--panel);}
-
-  /* ---------- strategy section ---------- */
-  .strategy{
-    background:var(--ink);
-    color:var(--off);
-    padding:100px 0;
-    margin-top:40px;
-  }
-  .strategy .section-head .tag{color:#8a8a86;}
-  .strategy .section-head p{color:#b8b6b0;}
-  .steps{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-    gap:1px;
-    background:rgba(255,255,255,0.12);
-    border:1px solid rgba(255,255,255,0.12);
-  }
-  .step{
-    background:var(--ink);
-    padding:36px 30px;
-    opacity:0;transform:translateY(20px);
-    transition:opacity .6s ease, transform .6s ease;
-  }
-  .step.in{opacity:1;transform:translateY(0);}
-  .step .num{
-    font-family:'Space Grotesk',sans-serif;
-    font-size:38px;font-weight:700;
-    color:#4a4a46;
-    margin-bottom:16px;
-  }
-  .step h4{font-size:17px;font-weight:600;margin-bottom:10px;}
-  .step p{font-size:13.5px;color:#b8b6b0;}
-
-  /* ---------- portals list ---------- */
-  .portal-list{
-    display:flex;flex-direction:column;
-    border-top:1px solid var(--line);
-    margin-bottom:60px;
-  }
-  .portal{
-    display:flex;justify-content:space-between;align-items:center;
-    padding:26px 0;
-    border-bottom:1px solid var(--line);
-    opacity:0;transform:translateX(-16px);
-    transition:opacity .6s ease, transform .6s ease;
-    flex-wrap:wrap;gap:12px;
-  }
-  .portal.in{opacity:1;transform:translateX(0);}
-  .portal .pname{font-size:19px;font-weight:600;font-family:'Space Grotesk',sans-serif;}
-  .portal .pdesc{font-size:13.5px;color:var(--ink-soft);margin-top:4px;max-width:520px;}
-
-  /* ---------- pro tips ---------- */
-  .tips{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:1px;
-    background:var(--line);
-    border:1px solid var(--line);
-    margin-bottom:60px;
-  }
-  .tip{
-    background:var(--white);
-    padding:30px;
-    opacity:0;transform:translateY(20px);
-    transition:opacity .6s ease, transform .6s ease;
-  }
-  .tip.in{opacity:1;transform:translateY(0);}
-  .tip .ticon{
-    width:34px;height:34px;border-radius:50%;
-    border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;
-    font-family:'JetBrains Mono',monospace;font-size:13px;
-    margin-bottom:18px;
-  }
-  .tip h4{font-size:16px;font-weight:600;margin-bottom:8px;}
-  .tip p{font-size:13.5px;color:var(--ink-soft);}
-
-  /* ---------- footer ---------- */
-  footer{
-    padding:70px 0 40px;
-    border-top:1px solid var(--line);
-  }
-  footer .foot-top{
-    display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;
-    margin-bottom:40px;
-  }
-  footer h3{font-size:26px;font-weight:600;max-width:420px;}
-  footer .fright{font-size:13px;color:var(--gray);text-align:right;}
-  footer .bottom{
-    font-size:12px;color:var(--gray);
-    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
-    padding-top:24px;border-top:1px solid var(--line);
-  }
-
-  ::selection{background:var(--ink);color:var(--off);}
-</style>
-</head>
-<body>
-
-<nav>
-  <div class="wrap">
-    <div class="logo">Target<span>List_</span></div>
-    <div class="navlinks">
-      <a href="#us">US</a>
-      <a href="#uk">UK</a>
-      <a href="#canada">Canada</a>
-      <a href="#europe">Europe</a>
-      <a href="#other">Australia / UAE</a>
-      <a href="#devtools">Dev-Tool Startups</a>
-      <a href="#portals">Portals</a>
-      <a href="#tips">Pro-Tips</a>
-      <a href="#strategy">Strategy</a>
-    </div>
-  </div>
-</nav>
-
-<section class="hero">
-  <div class="wrap">
-    <div class="eyebrow"><span class="dot"></span> 2026 outreach list — refreshed with newer startups</div>
-    <h1>Startups worth<br><em>a cold email.</em></h1>
-    <p class="lead">A working list of newer, growing companies — not the household names everyone already applies to — that hire remote frontend and full-stack developers and pay in USD. Built for direct outreach and applications, not for job-board scrolling.</p>
-    <div class="hero-stats">
-      <div class="stat"><div class="num">60+</div><div class="lbl">Companies listed</div></div>
-      <div class="stat"><div class="num">6</div><div class="lbl">Regions covered</div></div>
-      <div class="stat"><div class="num">11</div><div class="lbl">Direct job portals</div></div>
-    </div>
-  </div>
-  <div class="scroll-cue"><span class="line"></span> scroll</div>
-</section>
-
-<section id="us">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="tag">01 — REGION</span>
-      <h2>United States</h2>
-      <p>Smaller, funded startups — not FAANG-tier — that hire remote React/Next.js developers with a lighter interview process than big-name companies.</p>
-    </div>
-    <div class="grid">
-
-      <div class="card">
-        <div class="idx">US / 01</div>
-        <h3>Clerk</h3>
-        <div class="row">Builds authentication and user-management tooling built specifically for <b>Next.js and React</b> apps.</div>
-        <div class="row">Small, product-focused team — direct fit for your stack.</div>
-        <div class="actions">
-          <a class="btn solid" href="https://clerk.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">US / 02</div>
-        <h3>Resend</h3>
-        <div class="row">Developer-first email-sending API, popular in the Next.js/React ecosystem.</div>
-        <div class="row">Growing engineering team, remote-first culture.</div>
-        <div class="actions">
-          <a class="btn solid" href="https://resend.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">US / 03</div>
-        <h3>Convex</h3>
-        <div class="row">Reactive backend-as-a-service platform aimed at TypeScript/React developers.</div>
-        <div class="row">Early-stage, hiring full-stack engineers comfortable with modern TS stacks.</div>
-        <div class="actions">
-          <a class="btn solid" href="https://www.convex.dev/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">US / 04</div>
-        <h3>Help Scout</h3>
-        <div class="row">Customer-support software company, fully remote since it was founded.</div>
-        <div class="row">Known for a calm, well-documented hiring process rather than whiteboard-style rounds.</div>
-        <div class="actions">
-          <a class="btn solid" href="https://www.helpscout.com/company/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">US / 05</div>
-        <h3>Buffer</h3>
-        <div class="row">Social-media scheduling tool, fully remote since 2015, well known for transparent salaries.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://buffer.com/journey" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">US / 06</div>
-        <h3>Automattic</h3>
-        <div class="row">The company behind WordPress.com and Jetpack — fully distributed, no central office, hires globally.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://automattic.com/work-with-us/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">US / 07</div>
-        <h3>Zapier</h3>
-        <div class="row">Workflow-automation platform, fully remote from day one, frequently hires frontend engineers.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://zapier.com/jobs" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">US / 08</div>
-        <h3>Ghost Foundation</h3>
-        <div class="row">Open-source publishing/newsletter platform, small remote non-profit engineering team.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://ghost.org/about/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">US / 09</div>
-        <h3>Baremetrics</h3>
-        <div class="row">Subscription-analytics SaaS for founders — small, fully remote, bootstrapped team.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://baremetrics.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">US / 10</div>
-        <h3>Kit (formerly ConvertKit)</h3>
-        <div class="row">Email-marketing platform for creators, fully remote team distributed across the US.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://kit.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="uk">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="tag">02 — REGION</span>
-      <h2>United Kingdom</h2>
-      <p>UK-based startups and scale-ups paying in GBP/USD, hiring remote or hybrid developers.</p>
-    </div>
-    <div class="grid">
-
-      <div class="card">
-        <div class="idx">UK / 01</div>
-        <h3>Trigger.dev</h3>
-        <div class="row">Open-source background-jobs platform for TypeScript apps — London-based, small team.</div>
-        <div class="row">Actively hiring engineers who already use Next.js/TypeScript in production.</div>
-        <div class="actions">
-          <a class="btn solid" href="https://trigger.dev/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">UK / 02</div>
-        <h3>Paddle</h3>
-        <div class="row">Payments and billing infrastructure for SaaS companies, headquartered in London.</div>
-        <div class="row">Larger than a seed-stage startup but still well below FAANG-level interview loops.</div>
-        <div class="actions">
-          <a class="btn solid" href="https://www.paddle.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">UK / 03</div>
-        <h3>The Barn Agency</h3>
-        <div class="row">Growing <b>Shopify</b>-focused web agency handling eCommerce builds and optimization.</div>
-        <div class="row">Regularly brings on remote developers and designers.</div>
-        <div class="actions">
-          <a class="btn solid" href="https://thebarn.agency/" target="_blank">Website ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">UK / 04</div>
-        <h3>GoCardless</h3>
-        <div class="row">Recurring-payments fintech based in London, active engineering team, remote-friendly roles.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://gocardless.com/about/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">UK / 05</div>
-        <h3>TrueLayer</h3>
-        <div class="row">Open-banking API platform, London-based, hires product-focused frontend/full-stack engineers.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://truelayer.com/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">UK / 06</div>
-        <h3>Cleo</h3>
-        <div class="row">AI-driven personal-finance app, London-based, small product engineering teams.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://web.meetcleo.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">UK / 07</div>
-        <h3>CharlieHR</h3>
-        <div class="row">People-ops and HR software for small businesses, London-based, small remote-friendly team.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.charliehr.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">UK / 08</div>
-        <h3>Wagestream</h3>
-        <div class="row">Earned-wage-access fintech, London, growing engineering org with product-led hiring.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://wagestream.com/en/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">UK / 09</div>
-        <h3>Crowdcube</h3>
-        <div class="row">Equity-crowdfunding platform based in Exeter/London, small web engineering team.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.crowdcube.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">UK / 10</div>
-        <h3>Habito</h3>
-        <div class="row">Online mortgage broker, London — product engineering team building consumer-facing web tools.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.habito.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="canada">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="tag">03 — REGION (NEW)</span>
-      <h2>Canada</h2>
-      <p>Canadian tech companies that hire remote developers and pay in CAD/USD — added as a new region for this list.</p>
-    </div>
-    <div class="grid">
-
-      <div class="card">
-        <div class="idx">CA / 01</div>
-        <h3>Float</h3>
-        <div class="row">Resource-scheduling software for agencies and studios, based in Toronto.</div>
-        <div class="row">Small, fully remote engineering team.</div>
-        <div class="actions">
-          <a class="btn solid" href="https://www.float.com/jobs" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">CA / 02</div>
-        <h3>Clio</h3>
-        <div class="row">Legal practice-management software, headquartered in Vancouver/Burnaby.</div>
-        <div class="row">Bigger scale-up, remote-friendly across Canada and increasingly abroad.</div>
-        <div class="actions">
-          <a class="btn solid" href="https://www.clio.com/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">CA / 03</div>
-        <h3>Hopper</h3>
-        <div class="row">Travel-booking fintech app based in Montreal, still expanding its engineering org.</div>
-        <div class="row">Frontend and full-stack roles come up regularly.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.hopper.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">CA / 04</div>
-        <h3>FreshBooks</h3>
-        <div class="row">Cloud accounting software for small businesses, based in Toronto, remote-friendly engineering roles.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.freshbooks.com/about/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">CA / 05</div>
-        <h3>Ecobee</h3>
-        <div class="row">Smart-thermostat and home-automation company based in Toronto, hires web/app engineers.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.ecobee.com/en-ca/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">CA / 06</div>
-        <h3>Top Hat</h3>
-        <div class="row">Edtech platform for higher education, based in Toronto, remote-friendly product teams.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://tophat.com/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">CA / 07</div>
-        <h3>Unbounce</h3>
-        <div class="row">Landing-page and conversion platform based in Vancouver, small remote-friendly engineering team.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://unbounce.com/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">CA / 08</div>
-        <h3>Later</h3>
-        <div class="row">Social-media scheduling and marketing platform, based in Vancouver, hires remote frontend engineers.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://later.com/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">CA / 09</div>
-        <h3>Vidyard</h3>
-        <div class="row">Video-hosting and sales-enablement platform, based in Kitchener, Ontario, remote-friendly.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.vidyard.com/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">CA / 10</div>
-        <h3>Wealthsimple</h3>
-        <div class="row">Toronto-based fintech and investing app — bigger scale-up, still well short of a FAANG-style loop.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.wealthsimple.com/en-ca/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="europe">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="tag">04 — REGION (NEW)</span>
-      <h2>Europe (Remote-First)</h2>
-      <p>Startups spread across Austria, Germany, Denmark, Spain, and Portugal that hire fully remote and pay in EUR/USD.</p>
-    </div>
-    <div class="grid">
-
-      <div class="card">
-        <div class="idx">EU / 01</div>
-        <h3>Storyblok</h3>
-        <div class="row">Headless CMS company based in Linz, Austria — remote-first team spread across time zones.</div>
-        <div class="row">Frequently pairs with <b>Next.js</b> projects, so the stack overlap is direct.</div>
-        <div class="actions">
-          <a class="btn solid" href="https://www.storyblok.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">EU / 02</div>
-        <h3>n8n</h3>
-        <div class="row">Open-source workflow-automation tool, based in Berlin, Germany.</div>
-        <div class="row">Growing engineering team, remote across Europe and beyond.</div>
-        <div class="actions">
-          <a class="btn solid" href="https://n8n.io/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">EU / 03</div>
-        <h3>Doist</h3>
-        <div class="row">Makers of Todoist and Twist — fully distributed team, no central office.</div>
-        <div class="row">One of the longer-running remote-first product companies, still hiring selectively.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://doist.com/jobs" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">EU / 04</div>
-        <h3>Directus</h3>
-        <div class="row">Open-source headless-CMS and data platform, distributed team across Europe/US.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://directus.io/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">EU / 05</div>
-        <h3>Typeform</h3>
-        <div class="row">Interactive form and survey builder, based in Barcelona, Spain, hires remote product engineers.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.typeform.com/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">EU / 06</div>
-        <h3>Contentful</h3>
-        <div class="row">Headless content platform, based in Berlin, commonly paired with React/Next.js front ends.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.contentful.com/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">EU / 07</div>
-        <h3>Pleo</h3>
-        <div class="row">Company-card and expense-management fintech, based in Copenhagen, Denmark.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.pleo.io/en/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">EU / 08</div>
-        <h3>Bitpanda</h3>
-        <div class="row">Crypto and investing platform based in Vienna, Austria, hires remote frontend engineers.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.bitpanda.com/en/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">EU / 09</div>
-        <h3>Tines</h3>
-        <div class="row">Security-automation platform, based in Dublin, Ireland, small growing engineering team.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.tines.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">EU / 10</div>
-        <h3>Personio</h3>
-        <div class="row">HR and payroll software, based in Munich, Germany — larger scale-up, still hiring remote-friendly roles.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.personio.com/career/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="other">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="tag">05 — REGION (NEW)</span>
-      <h2>Australia &amp; UAE</h2>
-      <p>Two more regions worth tracking: Australian scale-ups paying AUD/USD, and Dubai-based tech companies paying AED/USD.</p>
-    </div>
-    <div class="grid">
-
-      <div class="card">
-        <div class="idx">AU / 01</div>
-        <h3>Employment Hero</h3>
-        <div class="row">HR and payroll tech scale-up based in Sydney, hiring remote engineers across regions.</div>
-        <div class="actions">
-          <a class="btn solid" href="https://employmenthero.com/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">AU / 02</div>
-        <h3>SafetyCulture</h3>
-        <div class="row">Workplace-inspection and safety app, based in Sydney — still in growth mode, not enterprise-scale hiring bars.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://safetyculture.com/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">AU / 03</div>
-        <h3>Airwallex</h3>
-        <div class="row">Cross-border payments fintech founded in Melbourne, growing engineering org, remote-friendly roles.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.airwallex.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">AU / 04</div>
-        <h3>Linktree</h3>
-        <div class="row">Link-in-bio tool for creators, based in Melbourne, small product engineering team.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://linktr.ee/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">AU / 05</div>
-        <h3>Go1</h3>
-        <div class="row">Corporate learning platform based in Brisbane, hires remote frontend/full-stack engineers.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.go1.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">UAE / 01</div>
-        <h3>Property Finder</h3>
-        <div class="row">Real-estate portal and platform, headquartered in Dubai — active tech team, pays in AED.</div>
-        <div class="actions">
-          <a class="btn solid" href="https://www.propertyfinder.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">UAE / 02</div>
-        <h3>Bayut / Dubizzle Group</h3>
-        <div class="row">Classifieds and property-listing group operating across the Middle East, based in Dubai.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.dubizzlegroup.com/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">UAE / 03</div>
-        <h3>Careem</h3>
-        <div class="row">Dubai-based ride-hailing and super-app, part of Uber — still runs its own regional engineering hubs.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.careem.com/en-ae/careers/" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">UAE / 04</div>
-        <h3>Kitopi</h3>
-        <div class="row">Cloud-kitchen tech company headquartered in Dubai, hires web/product engineers.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.kitopi.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">UAE / 05</div>
-        <h3>YallaCompare</h3>
-        <div class="row">Financial-comparison platform based in Dubai, smaller web engineering team, direct-apply friendly.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.yallacompare.com/en/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="devtools">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="tag">06 — NICHE FIT</span>
-      <h2>Dev-Tool Startups Built On Your Stack</h2>
-      <p>Companies building the exact tools you already use daily — Postgres, Prisma-adjacent, headless CMS, notifications. Worth a targeted, specific cold email referencing their own product.</p>
-    </div>
-    <div class="grid">
-
-      <div class="card">
-        <div class="idx">DEV / 01</div>
-        <h3>Neon</h3>
-        <div class="row">Serverless Postgres platform — same database layer you already use with Prisma/Supabase-style stacks.</div>
-        <div class="actions">
-          <a class="btn solid" href="https://neon.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">DEV / 02</div>
-        <h3>PlanetScale</h3>
-        <div class="row">MySQL-compatible serverless database platform, popular with Next.js/Prisma projects.</div>
-        <div class="actions">
-          <a class="btn solid" href="https://planetscale.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">DEV / 03</div>
-        <h3>Sanity</h3>
-        <div class="row">Headless content platform, commonly paired with Next.js and React front ends.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://www.sanity.io/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">DEV / 04</div>
-        <h3>Novu</h3>
-        <div class="row">Open-source notifications infrastructure for developers — small, fast-growing team.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://novu.co/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">DEV / 05</div>
-        <h3>Trigger.dev</h3>
-        <div class="row">Open-source background-jobs and workflow platform for TypeScript apps, London-based.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://trigger.dev/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="idx">DEV / 06</div>
-        <h3>Supabase</h3>
-        <div class="row">The open-source Firebase alternative you already build with — remote-first, hires globally.</div>
-        <div class="actions">
-          <a class="btn ghost" href="https://supabase.com/careers" target="_blank">Careers ↗</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="portals">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="tag">07 — DIRECT</span>
-      <h2>Direct Remote Job Portals</h2>
-      <p>Filter by "Full-Time" + "Remote" on each and apply directly — these list newer startups daily, not just enterprise roles.</p>
-    </div>
-    <div class="portal-list">
-      <div class="portal">
-        <div>
-          <div class="pname">We Work Remotely</div>
-          <div class="pdesc">The largest remote-only job board. Most listings under Programming are startups, not enterprises. Check the "Worldwide / Anywhere" filter every morning.</div>
-        </div>
-        <a class="btn solid" href="https://weworkremotely.com/categories/remote-full-stack-programming-jobs" target="_blank">Open jobs ↗</a>
-      </div>
-      <div class="portal">
-        <div>
-          <div class="pname">Wellfound (formerly AngelList Talent)</div>
-          <div class="pdesc">Startup-focused job board — filter by "Early Stage" and "Remote" to skip the big-company noise entirely.</div>
-        </div>
-        <a class="btn solid" href="https://wellfound.com/role/r/react-developer" target="_blank">Open jobs ↗</a>
-      </div>
-      <div class="portal">
-        <div>
-          <div class="pname">Hacker News — "Who Is Hiring?"</div>
-          <div class="pdesc">A fresh thread posted on the 1st of every month, full of small startups hiring directly with real stacks and salary ranges listed upfront. Search the page for "React" or "Next.js."</div>
-        </div>
-        <a class="btn solid" href="https://hnhiring.com/" target="_blank">Open threads ↗</a>
-      </div>
-      <div class="portal">
-        <div>
-          <div class="pname">Arc.dev</div>
-          <div class="pdesc">Remote-first job board with a "Full-Time" filter for global companies offering direct monthly USD packages.</div>
-        </div>
-        <a class="btn solid" href="https://arc.dev/remote-jobs/full-stack" target="_blank">Open jobs ↗</a>
-      </div>
-      <div class="portal">
-        <div>
-          <div class="pname">NoDesk</div>
-          <div class="pdesc">Directory of 750+ remote-first companies with links straight to each one's own careers page.</div>
-        </div>
-        <a class="btn solid" href="https://nodesk.co/remote-companies/" target="_blank">Open directory ↗</a>
-      </div>
-      <div class="portal">
-        <div>
-          <div class="pname">RemoteOK</div>
-          <div class="pdesc">Fast-moving remote job board, strong for spotting brand-new startups the day they start hiring.</div>
-        </div>
-        <a class="btn ghost" href="https://remoteok.com/remote-dev+react-jobs" target="_blank">Open jobs ↗</a>
-      </div>
-      <div class="portal">
-        <div>
-          <div class="pname">Himalayas</div>
-          <div class="pdesc">Remote job board with clear salary ranges shown upfront — useful for filtering out unpaid/low-paying listings early.</div>
-        </div>
-        <a class="btn ghost" href="https://himalayas.app/jobs/react" target="_blank">Open jobs ↗</a>
-      </div>
-      <div class="portal">
-        <div>
-          <div class="pname">Y Combinator — Work at a Startup</div>
-          <div class="pdesc">Official YC jobs board — every listing is a funded startup, never a legacy enterprise.</div>
-        </div>
-        <a class="btn ghost" href="https://www.workatastartup.com/jobs" target="_blank">Open jobs ↗</a>
-      </div>
-      <div class="portal">
-        <div>
-          <div class="pname">EU Remote Jobs</div>
-          <div class="pdesc">Focused board for remote roles at European companies — pairs well with the Europe section above.</div>
-        </div>
-        <a class="btn ghost" href="https://euremotejobs.com/" target="_blank">Open jobs ↗</a>
-      </div>
-      <div class="portal">
-        <div>
-          <div class="pname">Job Bank Canada</div>
-          <div class="pdesc">Canada's federal job portal — filter by "Remote" and "Web Developer" for verified Canadian listings.</div>
-        </div>
-        <a class="btn ghost" href="https://www.jobbank.gc.ca/jobsearch/jobsearch?searchstring=web+developer&locationstring=Remote" target="_blank">Open jobs ↗</a>
-      </div>
-      <div class="portal">
-        <div>
-          <div class="pname">Bayt / GulfTalent</div>
-          <div class="pdesc">Leading job portals for UAE and the wider Gulf region — useful for the Dubai companies listed above.</div>
-        </div>
-        <a class="btn ghost" href="https://www.bayt.com/en/uae/jobs/web-developer-jobs/" target="_blank">Open jobs ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="tips">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="tag">08 — CHECKLIST</span>
-      <h2>Pro Tips For Landing A $2,000+ Remote Role</h2>
-      <p>Two things worth doing consistently — the quality of your applications improves on its own.</p>
-    </div>
-    <div class="tips">
-      <div class="tip">
-        <div class="ticon">01</div>
-        <h4>Build A Small Product, Not Just A Portfolio</h4>
-        <p>Ship one real, live SaaS-style project using Supabase (auth, real-time, edge functions) or your own Postgres/Prisma setup. A working link beats a static portfolio every time — it's the first thing these startups will click.</p>
-      </div>
-      <div class="tip">
-        <div class="ticon">02</div>
-        <h4>Apply The Same Day A Listing Goes Up</h4>
-        <p>Startup listings on We Work Remotely, Wellfound, and YC's board get buried fast. Check them every morning and send a short, specific note — mention their product by name, not a generic template.</p>
-      </div>
-      <div class="tip">
-        <div class="ticon">03</div>
-        <h4>Go Direct, Not Just Through Job Boards</h4>
-        <p>For the companies listed above, email a founder or engineering lead directly (LinkedIn or a public email on their site) with a two-line pitch and a live project link, in addition to applying through their careers page.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="strategy" id="strategy">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="tag">09 — PROCESS</span>
-      <h2>What The Interview Process Usually Looks Like</h2>
-      <p>At startups this size, the process is shorter than at large enterprises — typically three steps.</p>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="num">01</div>
-        <h4>Short Take-Home Or Live Task</h4>
-        <p>A small, scoped coding task — often closer to real work than a HackerRank-style algorithm test.</p>
-      </div>
-      <div class="step">
-        <div class="num">02</div>
-        <h4>Technical Conversation</h4>
-        <p>A screen-share walkthrough of your take-home, or direct questions about your React/Next.js/Node experience.</p>
-      </div>
-      <div class="step">
-        <div class="num">03</div>
-        <h4>Founder Or Team Fit Call</h4>
-        <p>A shorter, more informal conversation about communication style and remote-work habits — not a formal HR panel.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-top">
-      <h3>Before reaching out, have your resume, live project links, and a short pitch ready.</h3>
-      <div class="fright">List last updated<br>July 2026</div>
-    </div>
-    <div class="bottom">
-      <span>Personal outreach reference, compiled from direct research. Always confirm current openings on each company's own careers page before applying.</span>
-      <span>© 2026</span>
-    </div>
-  </div>
-
-<div>jksjlkklksadahhasasasaassaskalkslaklakslasssssklaklkslaksakssssssssssssjsajasjkasjksawqsdasdasasakskdj</div>
-
-
-
-</footer>
-
-<script>
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        e.target.classList.add('in');
-        io.unobserve(e.target);
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Targets 2026 — Remote & Permanent Web Dev Roles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --white: #ffffff;
+        --off: #fafaf9;
+        --panel: #f2f1ef;
+        --line: #e4e2de;
+        --ink: #181816;
+        --ink-soft: #59564f;
+        --gray: #8b887f;
+        --accent: #1f1f1d;
       }
-    });
-  },{threshold:0.15});
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--off);
+        color: var(--ink);
+        font-family: "Inter", sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Space Grotesk", sans-serif;
+        letter-spacing: -0.02em;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
 
-  document.querySelectorAll('.card, .step, .portal, .tip').forEach(el=>io.observe(el));
-</script>
+      /* ---------- layout helpers ---------- */
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+      section {
+        position: relative;
+      }
 
-</body>
+      /* ---------- nav ---------- */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(250, 250, 249, 0.85);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      nav .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .logo {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+      }
+      .logo span {
+        color: var(--gray);
+      }
+      .navlinks {
+        display: flex;
+        gap: 22px;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--ink-soft);
+        flex-wrap: wrap;
+      }
+      .navlinks a {
+        transition: color 0.2s;
+        white-space: nowrap;
+      }
+      .navlinks a:hover {
+        color: var(--ink);
+      }
+      .navlinks {
+        display: none;
+      }
+      @media (min-width: 960px) {
+        .navlinks {
+          display: flex;
+        }
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 64px;
+        position: relative;
+      }
+      .hero .wrap {
+        width: 100%;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: var(--ink-soft);
+        border: 1px solid var(--line);
+        padding: 6px 12px;
+        border-radius: 100px;
+        margin-bottom: 28px;
+        background: var(--white);
+      }
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #3a9c5f;
+        display: inline-block;
+      }
+      .hero h1 {
+        font-size: clamp(40px, 7vw, 84px);
+        font-weight: 700;
+        line-height: 0.98;
+        max-width: 900px;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--gray);
+      }
+      .hero p.lead {
+        max-width: 560px;
+        font-size: 17px;
+        color: var(--ink-soft);
+        margin-top: 26px;
+      }
+      .hero-stats {
+        display: flex;
+        gap: 0;
+        margin-top: 56px;
+        border-top: 1px solid var(--line);
+        flex-wrap: wrap;
+      }
+      .stat {
+        padding: 20px 32px 0 0;
+        margin-right: 32px;
+        border-right: 1px solid var(--line);
+        min-width: 120px;
+      }
+      .stat:last-child {
+        border-right: none;
+      }
+      .stat .num {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 30px;
+        font-weight: 600;
+      }
+      .stat .lbl {
+        font-size: 12px;
+        color: var(--gray);
+        margin-top: 4px;
+      }
+      .scroll-cue {
+        position: absolute;
+        bottom: 36px;
+        left: 32px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--gray);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .scroll-cue .line {
+        width: 32px;
+        height: 1px;
+        background: var(--gray);
+        animation: pulse 1.8s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* ---------- section headers ---------- */
+      .section-head {
+        padding: 110px 0 48px;
+      }
+      .section-head .tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: var(--gray);
+        display: block;
+        margin-bottom: 14px;
+      }
+      .section-head h2 {
+        font-size: clamp(28px, 4.2vw, 46px);
+        font-weight: 600;
+      }
+      .section-head p {
+        color: var(--ink-soft);
+        max-width: 560px;
+        margin-top: 14px;
+        font-size: 15px;
+      }
+
+      /* ---------- cards grid ---------- */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+        margin-bottom: 60px;
+      }
+      .card {
+        background: var(--white);
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .card.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .card .idx {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--gray);
+        margin-bottom: 16px;
+      }
+      .card h3 {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+      .card .row {
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 10px;
+        padding-left: 14px;
+        position: relative;
+      }
+      .card .row::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 7px;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--gray);
+      }
+      .card .row b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .card .salary {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        color: var(--accent);
+        margin-top: 6px;
+        margin-bottom: 10px;
+      }
+      .card .actions {
+        margin-top: auto;
+        padding-top: 20px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 9px 16px;
+        border-radius: 6px;
+        border: 1px solid var(--ink);
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn.solid {
+        background: var(--ink);
+        color: var(--white);
+      }
+      .btn.solid:hover {
+        background: #000;
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--ink);
+      }
+      .btn.ghost:hover {
+        background: var(--panel);
+      }
+
+      /* ---------- strategy section ---------- */
+      .strategy {
+        background: var(--ink);
+        color: var(--off);
+        padding: 100px 0;
+        margin-top: 40px;
+      }
+      .strategy .section-head .tag {
+        color: #8a8a86;
+      }
+      .strategy .section-head p {
+        color: #b8b6b0;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .step {
+        background: var(--ink);
+        padding: 36px 30px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .step.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .step .num {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 38px;
+        font-weight: 700;
+        color: #4a4a46;
+        margin-bottom: 16px;
+      }
+      .step h4 {
+        font-size: 17px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      .step p {
+        font-size: 13.5px;
+        color: #b8b6b0;
+      }
+
+      /* ---------- portals list ---------- */
+      .portal-list {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--line);
+        margin-bottom: 60px;
+      }
+      .portal {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 26px 0;
+        border-bottom: 1px solid var(--line);
+        opacity: 0;
+        transform: translateX(-16px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .portal.in {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .portal .pname {
+        font-size: 19px;
+        font-weight: 600;
+        font-family: "Space Grotesk", sans-serif;
+      }
+      .portal .pdesc {
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-top: 4px;
+        max-width: 520px;
+      }
+
+      /* ---------- pro tips ---------- */
+      .tips {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+        margin-bottom: 60px;
+      }
+      .tip {
+        background: var(--white);
+        padding: 30px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .tip.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .tip .ticon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        margin-bottom: 18px;
+      }
+      .tip h4 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .tip p {
+        font-size: 13.5px;
+        color: var(--ink-soft);
+      }
+
+      /* ---------- footer ---------- */
+      footer {
+        padding: 70px 0 40px;
+        border-top: 1px solid var(--line);
+      }
+      footer .foot-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-bottom: 40px;
+      }
+      footer h3 {
+        font-size: 26px;
+        font-weight: 600;
+        max-width: 420px;
+      }
+      footer .fright {
+        font-size: 13px;
+        color: var(--gray);
+        text-align: right;
+      }
+      footer .bottom {
+        font-size: 12px;
+        color: var(--gray);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+
+      ::selection {
+        background: var(--ink);
+        color: var(--off);
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap">
+        <div class="logo">Target<span>List_</span></div>
+        <div class="navlinks">
+          <a href="#us">US</a>
+          <a href="#uk">UK</a>
+          <a href="#canada">Canada</a>
+          <a href="#europe">Europe</a>
+          <a href="#other">Australia / UAE</a>
+          <a href="#devtools">Dev-Tool Startups</a>
+          <a href="#portals">Portals</a>
+          <a href="#tips">Pro-Tips</a>
+          <a href="#strategy">Strategy</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">
+          <span class="dot"></span> 2026 outreach list — refreshed with newer
+          startups
+        </div>
+        <h1>Startups worth<br /><em>a cold email.</em></h1>
+        <p class="lead">
+          A working list of newer, growing companies — not the household names
+          everyone already applies to — that hire remote frontend and full-stack
+          developers and pay in USD. Built for direct outreach and applications,
+          not for job-board scrolling.
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="num">60+</div>
+            <div class="lbl">Companies listed</div>
+          </div>
+          <div class="stat">
+            <div class="num">6</div>
+            <div class="lbl">Regions covered</div>
+          </div>
+          <div class="stat">
+            <div class="num">11</div>
+            <div class="lbl">Direct job portals</div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-cue"><span class="line"></span> scroll</div>
+    </section>
+
+    <section id="us">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">01 — REGION</span>
+          <h2>United States</h2>
+          <p>
+            Smaller, funded startups — not FAANG-tier — that hire remote
+            React/Next.js developers with a lighter interview process than
+            big-name companies.
+          </p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="idx">US / 01</div>
+            <h3>Clerk</h3>
+            <div class="row">
+              Builds authentication and user-management tooling built
+              specifically for <b>Next.js and React</b> apps.
+            </div>
+            <div class="row">
+              Small, product-focused team — direct fit for your stack.
+            </div>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="https://clerk.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">US / 02</div>
+            <h3>Resend</h3>
+            <div class="row">
+              Developer-first email-sending API, popular in the Next.js/React
+              ecosystem.
+            </div>
+            <div class="row">
+              Growing engineering team, remote-first culture.
+            </div>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="https://resend.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">US / 03</div>
+            <h3>Convex</h3>
+            <div class="row">
+              Reactive backend-as-a-service platform aimed at TypeScript/React
+              developers.
+            </div>
+            <div class="row">
+              Early-stage, hiring full-stack engineers comfortable with modern
+              TS stacks.
+            </div>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="https://www.convex.dev/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">US / 04</div>
+            <h3>Help Scout</h3>
+            <div class="row">
+              Customer-support software company, fully remote since it was
+              founded.
+            </div>
+            <div class="row">
+              Known for a calm, well-documented hiring process rather than
+              whiteboard-style rounds.
+            </div>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="https://www.helpscout.com/company/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">US / 05</div>
+            <h3>Buffer</h3>
+            <div class="row">
+              Social-media scheduling tool, fully remote since 2015, well known
+              for transparent salaries.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://buffer.com/journey"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">US / 06</div>
+            <h3>Automattic</h3>
+            <div class="row">
+              The company behind WordPress.com and Jetpack — fully distributed,
+              no central office, hires globally.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://automattic.com/work-with-us/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">US / 07</div>
+            <h3>Zapier</h3>
+            <div class="row">
+              Workflow-automation platform, fully remote from day one,
+              frequently hires frontend engineers.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://zapier.com/jobs"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">US / 08</div>
+            <h3>Ghost Foundation</h3>
+            <div class="row">
+              Open-source publishing/newsletter platform, small remote
+              non-profit engineering team.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://ghost.org/about/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">US / 09</div>
+            <h3>Baremetrics</h3>
+            <div class="row">
+              Subscription-analytics SaaS for founders — small, fully remote,
+              bootstrapped team.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://baremetrics.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">US / 10</div>
+            <h3>Kit (formerly ConvertKit)</h3>
+            <div class="row">
+              Email-marketing platform for creators, fully remote team
+              distributed across the US.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://kit.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="uk">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">02 — REGION</span>
+          <h2>United Kingdom</h2>
+          <p>
+            UK-based startups and scale-ups paying in GBP/USD, hiring remote or
+            hybrid developers.
+          </p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="idx">UK / 01</div>
+            <h3>Trigger.dev</h3>
+            <div class="row">
+              Open-source background-jobs platform for TypeScript apps —
+              London-based, small team.
+            </div>
+            <div class="row">
+              Actively hiring engineers who already use Next.js/TypeScript in
+              production.
+            </div>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="https://trigger.dev/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">UK / 02</div>
+            <h3>Paddle</h3>
+            <div class="row">
+              Payments and billing infrastructure for SaaS companies,
+              headquartered in London.
+            </div>
+            <div class="row">
+              Larger than a seed-stage startup but still well below FAANG-level
+              interview loops.
+            </div>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="https://www.paddle.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">UK / 03</div>
+            <h3>The Barn Agency</h3>
+            <div class="row">
+              Growing <b>Shopify</b>-focused web agency handling eCommerce
+              builds and optimization.
+            </div>
+            <div class="row">
+              Regularly brings on remote developers and designers.
+            </div>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="https://thebarn.agency/"
+                target="_blank"
+                >Website ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">UK / 04</div>
+            <h3>GoCardless</h3>
+            <div class="row">
+              Recurring-payments fintech based in London, active engineering
+              team, remote-friendly roles.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://gocardless.com/about/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">UK / 05</div>
+            <h3>TrueLayer</h3>
+            <div class="row">
+              Open-banking API platform, London-based, hires product-focused
+              frontend/full-stack engineers.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://truelayer.com/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">UK / 06</div>
+            <h3>Cleo</h3>
+            <div class="row">
+              AI-driven personal-finance app, London-based, small product
+              engineering teams.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://web.meetcleo.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">UK / 07</div>
+            <h3>CharlieHR</h3>
+            <div class="row">
+              People-ops and HR software for small businesses, London-based,
+              small remote-friendly team.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.charliehr.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">UK / 08</div>
+            <h3>Wagestream</h3>
+            <div class="row">
+              Earned-wage-access fintech, London, growing engineering org with
+              product-led hiring.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://wagestream.com/en/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">UK / 09</div>
+            <h3>Crowdcube</h3>
+            <div class="row">
+              Equity-crowdfunding platform based in Exeter/London, small web
+              engineering team.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.crowdcube.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">UK / 10</div>
+            <h3>Habito</h3>
+            <div class="row">
+              Online mortgage broker, London — product engineering team building
+              consumer-facing web tools.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.habito.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="canada">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">03 — REGION (NEW)</span>
+          <h2>Canada</h2>
+          <p>
+            Canadian tech companies that hire remote developers and pay in
+            CAD/USD — added as a new region for this list.
+          </p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="idx">CA / 01</div>
+            <h3>Float</h3>
+            <div class="row">
+              Resource-scheduling software for agencies and studios, based in
+              Toronto.
+            </div>
+            <div class="row">Small, fully remote engineering team.</div>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="https://www.float.com/jobs"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">CA / 02</div>
+            <h3>Clio</h3>
+            <div class="row">
+              Legal practice-management software, headquartered in
+              Vancouver/Burnaby.
+            </div>
+            <div class="row">
+              Bigger scale-up, remote-friendly across Canada and increasingly
+              abroad.
+            </div>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="https://www.clio.com/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">CA / 03</div>
+            <h3>Hopper</h3>
+            <div class="row">
+              Travel-booking fintech app based in Montreal, still expanding its
+              engineering org.
+            </div>
+            <div class="row">
+              Frontend and full-stack roles come up regularly.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.hopper.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">CA / 04</div>
+            <h3>FreshBooks</h3>
+            <div class="row">
+              Cloud accounting software for small businesses, based in Toronto,
+              remote-friendly engineering roles.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.freshbooks.com/about/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">CA / 05</div>
+            <h3>Ecobee</h3>
+            <div class="row">
+              Smart-thermostat and home-automation company based in Toronto,
+              hires web/app engineers.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.ecobee.com/en-ca/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">CA / 06</div>
+            <h3>Top Hat</h3>
+            <div class="row">
+              Edtech platform for higher education, based in Toronto,
+              remote-friendly product teams.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://tophat.com/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">CA / 07</div>
+            <h3>Unbounce</h3>
+            <div class="row">
+              Landing-page and conversion platform based in Vancouver, small
+              remote-friendly engineering team.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://unbounce.com/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">CA / 08</div>
+            <h3>Later</h3>
+            <div class="row">
+              Social-media scheduling and marketing platform, based in
+              Vancouver, hires remote frontend engineers.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://later.com/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">CA / 09</div>
+            <h3>Vidyard</h3>
+            <div class="row">
+              Video-hosting and sales-enablement platform, based in Kitchener,
+              Ontario, remote-friendly.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.vidyard.com/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">CA / 10</div>
+            <h3>Wealthsimple</h3>
+            <div class="row">
+              Toronto-based fintech and investing app — bigger scale-up, still
+              well short of a FAANG-style loop.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.wealthsimple.com/en-ca/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="europe">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">04 — REGION (NEW)</span>
+          <h2>Europe (Remote-First)</h2>
+          <p>
+            Startups spread across Austria, Germany, Denmark, Spain, and
+            Portugal that hire fully remote and pay in EUR/USD.
+          </p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="idx">EU / 01</div>
+            <h3>Storyblok</h3>
+            <div class="row">
+              Headless CMS company based in Linz, Austria — remote-first team
+              spread across time zones.
+            </div>
+            <div class="row">
+              Frequently pairs with <b>Next.js</b> projects, so the stack
+              overlap is direct.
+            </div>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="https://www.storyblok.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">EU / 02</div>
+            <h3>n8n</h3>
+            <div class="row">
+              Open-source workflow-automation tool, based in Berlin, Germany.
+            </div>
+            <div class="row">
+              Growing engineering team, remote across Europe and beyond.
+            </div>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="https://n8n.io/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">EU / 03</div>
+            <h3>Doist</h3>
+            <div class="row">
+              Makers of Todoist and Twist — fully distributed team, no central
+              office.
+            </div>
+            <div class="row">
+              One of the longer-running remote-first product companies, still
+              hiring selectively.
+            </div>
+            <div class="actions">
+              <a class="btn ghost" href="https://doist.com/jobs" target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">EU / 04</div>
+            <h3>Directus</h3>
+            <div class="row">
+              Open-source headless-CMS and data platform, distributed team
+              across Europe/US.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://directus.io/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">EU / 05</div>
+            <h3>Typeform</h3>
+            <div class="row">
+              Interactive form and survey builder, based in Barcelona, Spain,
+              hires remote product engineers.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.typeform.com/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">EU / 06</div>
+            <h3>Contentful</h3>
+            <div class="row">
+              Headless content platform, based in Berlin, commonly paired with
+              React/Next.js front ends.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.contentful.com/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">EU / 07</div>
+            <h3>Pleo</h3>
+            <div class="row">
+              Company-card and expense-management fintech, based in Copenhagen,
+              Denmark.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.pleo.io/en/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">EU / 08</div>
+            <h3>Bitpanda</h3>
+            <div class="row">
+              Crypto and investing platform based in Vienna, Austria, hires
+              remote frontend engineers.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.bitpanda.com/en/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">EU / 09</div>
+            <h3>Tines</h3>
+            <div class="row">
+              Security-automation platform, based in Dublin, Ireland, small
+              growing engineering team.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.tines.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">EU / 10</div>
+            <h3>Personio</h3>
+            <div class="row">
+              HR and payroll software, based in Munich, Germany — larger
+              scale-up, still hiring remote-friendly roles.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.personio.com/career/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="other">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">05 — REGION (NEW)</span>
+          <h2>Australia &amp; UAE</h2>
+          <p>
+            Two more regions worth tracking: Australian scale-ups paying
+            AUD/USD, and Dubai-based tech companies paying AED/USD.
+          </p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="idx">AU / 01</div>
+            <h3>Employment Hero</h3>
+            <div class="row">
+              HR and payroll tech scale-up based in Sydney, hiring remote
+              engineers across regions.
+            </div>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="https://employmenthero.com/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">AU / 02</div>
+            <h3>SafetyCulture</h3>
+            <div class="row">
+              Workplace-inspection and safety app, based in Sydney — still in
+              growth mode, not enterprise-scale hiring bars.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://safetyculture.com/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">AU / 03</div>
+            <h3>Airwallex</h3>
+            <div class="row">
+              Cross-border payments fintech founded in Melbourne, growing
+              engineering org, remote-friendly roles.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.airwallex.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">AU / 04</div>
+            <h3>Linktree</h3>
+            <div class="row">
+              Link-in-bio tool for creators, based in Melbourne, small product
+              engineering team.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://linktr.ee/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">AU / 05</div>
+            <h3>Go1</h3>
+            <div class="row">
+              Corporate learning platform based in Brisbane, hires remote
+              frontend/full-stack engineers.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.go1.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">UAE / 01</div>
+            <h3>Property Finder</h3>
+            <div class="row">
+              Real-estate portal and platform, headquartered in Dubai — active
+              tech team, pays in AED.
+            </div>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="https://www.propertyfinder.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">UAE / 02</div>
+            <h3>Bayut / Dubizzle Group</h3>
+            <div class="row">
+              Classifieds and property-listing group operating across the Middle
+              East, based in Dubai.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.dubizzlegroup.com/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">UAE / 03</div>
+            <h3>Careem</h3>
+            <div class="row">
+              Dubai-based ride-hailing and super-app, part of Uber — still runs
+              its own regional engineering hubs.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.careem.com/en-ae/careers/"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">UAE / 04</div>
+            <h3>Kitopi</h3>
+            <div class="row">
+              Cloud-kitchen tech company headquartered in Dubai, hires
+              web/product engineers.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.kitopi.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">UAE / 05</div>
+            <h3>YallaCompare</h3>
+            <div class="row">
+              Financial-comparison platform based in Dubai, smaller web
+              engineering team, direct-apply friendly.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.yallacompare.com/en/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="devtools">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">06 — NICHE FIT</span>
+          <h2>Dev-Tool Startups Built On Your Stack</h2>
+          <p>
+            Companies building the exact tools you already use daily — Postgres,
+            Prisma-adjacent, headless CMS, notifications. Worth a targeted,
+            specific cold email referencing their own product.
+          </p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="idx">DEV / 01</div>
+            <h3>Neon</h3>
+            <div class="row">
+              Serverless Postgres platform — same database layer you already use
+              with Prisma/Supabase-style stacks.
+            </div>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="https://neon.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">DEV / 02</div>
+            <h3>PlanetScale</h3>
+            <div class="row">
+              MySQL-compatible serverless database platform, popular with
+              Next.js/Prisma projects.
+            </div>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="https://planetscale.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">DEV / 03</div>
+            <h3>Sanity</h3>
+            <div class="row">
+              Headless content platform, commonly paired with Next.js and React
+              front ends.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://www.sanity.io/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">DEV / 04</div>
+            <h3>Novu</h3>
+            <div class="row">
+              Open-source notifications infrastructure for developers — small,
+              fast-growing team.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://novu.co/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">DEV / 05</div>
+            <h3>Trigger.dev</h3>
+            <div class="row">
+              Open-source background-jobs and workflow platform for TypeScript
+              apps, London-based.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://trigger.dev/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="idx">DEV / 06</div>
+            <h3>Supabase</h3>
+            <div class="row">
+              The open-source Firebase alternative you already build with —
+              remote-first, hires globally.
+            </div>
+            <div class="actions">
+              <a
+                class="btn ghost"
+                href="https://supabase.com/careers"
+                target="_blank"
+                >Careers ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portals">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">07 — DIRECT</span>
+          <h2>Direct Remote Job Portals</h2>
+          <p>
+            Filter by "Full-Time" + "Remote" on each and apply directly — these
+            list newer startups daily, not just enterprise roles.
+          </p>
+        </div>
+        <div class="portal-list">
+          <div class="portal">
+            <div>
+              <div class="pname">We Work Remotely</div>
+              <div class="pdesc">
+                The largest remote-only job board. Most listings under
+                Programming are startups, not enterprises. Check the "Worldwide
+                / Anywhere" filter every morning.
+              </div>
+            </div>
+            <a
+              class="btn solid"
+              href="https://weworkremotely.com/categories/remote-full-stack-programming-jobs"
+              target="_blank"
+              >Open jobs ↗</a
+            >
+          </div>
+          <div class="portal">
+            <div>
+              <div class="pname">Wellfound (formerly AngelList Talent)</div>
+              <div class="pdesc">
+                Startup-focused job board — filter by "Early Stage" and "Remote"
+                to skip the big-company noise entirely.
+              </div>
+            </div>
+            <a
+              class="btn solid"
+              href="https://wellfound.com/role/r/react-developer"
+              target="_blank"
+              >Open jobs ↗</a
+            >
+          </div>
+          <div class="portal">
+            <div>
+              <div class="pname">Hacker News — "Who Is Hiring?"</div>
+              <div class="pdesc">
+                A fresh thread posted on the 1st of every month, full of small
+                startups hiring directly with real stacks and salary ranges
+                listed upfront. Search the page for "React" or "Next.js."
+              </div>
+            </div>
+            <a class="btn solid" href="https://hnhiring.com/" target="_blank"
+              >Open threads ↗</a
+            >
+          </div>
+          <div class="portal">
+            <div>
+              <div class="pname">Arc.dev</div>
+              <div class="pdesc">
+                Remote-first job board with a "Full-Time" filter for global
+                companies offering direct monthly USD packages.
+              </div>
+            </div>
+            <a
+              class="btn solid"
+              href="https://arc.dev/remote-jobs/full-stack"
+              target="_blank"
+              >Open jobs ↗</a
+            >
+          </div>
+          <div class="portal">
+            <div>
+              <div class="pname">NoDesk</div>
+              <div class="pdesc">
+                Directory of 750+ remote-first companies with links straight to
+                each one's own careers page.
+              </div>
+            </div>
+            <a
+              class="btn solid"
+              href="https://nodesk.co/remote-companies/"
+              target="_blank"
+              >Open directory ↗</a
+            >
+          </div>
+          <div class="portal">
+            <div>
+              <div class="pname">RemoteOK</div>
+              <div class="pdesc">
+                Fast-moving remote job board, strong for spotting brand-new
+                startups the day they start hiring.
+              </div>
+            </div>
+            <a
+              class="btn ghost"
+              href="https://remoteok.com/remote-dev+react-jobs"
+              target="_blank"
+              >Open jobs ↗</a
+            >
+          </div>
+          <div class="portal">
+            <div>
+              <div class="pname">Himalayas</div>
+              <div class="pdesc">
+                Remote job board with clear salary ranges shown upfront — useful
+                for filtering out unpaid/low-paying listings early.
+              </div>
+            </div>
+            <a
+              class="btn ghost"
+              href="https://himalayas.app/jobs/react"
+              target="_blank"
+              >Open jobs ↗</a
+            >
+          </div>
+          <div class="portal">
+            <div>
+              <div class="pname">Y Combinator — Work at a Startup</div>
+              <div class="pdesc">
+                Official YC jobs board — every listing is a funded startup,
+                never a legacy enterprise.
+              </div>
+            </div>
+            <a
+              class="btn ghost"
+              href="https://www.workatastartup.com/jobs"
+              target="_blank"
+              >Open jobs ↗</a
+            >
+          </div>
+          <div class="portal">
+            <div>
+              <div class="pname">EU Remote Jobs</div>
+              <div class="pdesc">
+                Focused board for remote roles at European companies — pairs
+                well with the Europe section above.
+              </div>
+            </div>
+            <a
+              class="btn ghost"
+              href="https://euremotejobs.com/"
+              target="_blank"
+              >Open jobs ↗</a
+            >
+          </div>
+          <div class="portal">
+            <div>
+              <div class="pname">Job Bank Canada</div>
+              <div class="pdesc">
+                Canada's federal job portal — filter by "Remote" and "Web
+                Developer" for verified Canadian listings.
+              </div>
+            </div>
+            <a
+              class="btn ghost"
+              href="https://www.jobbank.gc.ca/jobsearch/jobsearch?searchstring=web+developer&locationstring=Remote"
+              target="_blank"
+              >Open jobs ↗</a
+            >
+          </div>
+          <div class="portal">
+            <div>
+              <div class="pname">Bayt / GulfTalent</div>
+              <div class="pdesc">
+                Leading job portals for UAE and the wider Gulf region — useful
+                for the Dubai companies listed above.
+              </div>
+            </div>
+            <a
+              class="btn ghost"
+              href="https://www.bayt.com/en/uae/jobs/web-developer-jobs/"
+              target="_blank"
+              >Open jobs ↗</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tips">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">08 — CHECKLIST</span>
+          <h2>Pro Tips For Landing A $2,000+ Remote Role</h2>
+          <p>
+            Two things worth doing consistently — the quality of your
+            applications improves on its own.
+          </p>
+        </div>
+        <div class="tips">
+          <div class="tip">
+            <div class="ticon">01</div>
+            <h4>Build A Small Product, Not Just A Portfolio</h4>
+            <p>
+              Ship one real, live SaaS-style project using Supabase (auth,
+              real-time, edge functions) or your own Postgres/Prisma setup. A
+              working link beats a static portfolio every time — it's the first
+              thing these startups will click.
+            </p>
+          </div>
+          <div class="tip">
+            <div class="ticon">02</div>
+            <h4>Apply The Same Day A Listing Goes Up</h4>
+            <p>
+              Startup listings on We Work Remotely, Wellfound, and YC's board
+              get buried fast. Check them every morning and send a short,
+              specific note — mention their product by name, not a generic
+              template.
+            </p>
+          </div>
+          <div class="tip">
+            <div class="ticon">03</div>
+            <h4>Go Direct, Not Just Through Job Boards</h4>
+            <p>
+              For the companies listed above, email a founder or engineering
+              lead directly (LinkedIn or a public email on their site) with a
+              two-line pitch and a live project link, in addition to applying
+              through their careers page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strategy" id="strategy">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">09 — PROCESS</span>
+          <h2>What The Interview Process Usually Looks Like</h2>
+          <p>
+            At startups this size, the process is shorter than at large
+            enterprises — typically three steps.
+          </p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="num">01</div>
+            <h4>Short Take-Home Or Live Task</h4>
+            <p>
+              A small, scoped coding task — often closer to real work than a
+              HackerRank-style algorithm test.
+            </p>
+          </div>
+          <div class="step">
+            <div class="num">02</div>
+            <h4>Technical Conversation</h4>
+            <p>
+              A screen-share walkthrough of your take-home, or direct questions
+              about your React/Next.js/Node experience.
+            </p>
+          </div>
+          <div class="step">
+            <div class="num">03</div>
+            <h4>Founder Or Team Fit Call</h4>
+            <p>
+              A shorter, more informal conversation about communication style
+              and remote-work habits — not a formal HR panel.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-top">
+          <h3>
+            Before reaching out, have your resume, live project links, and a
+            short pitch ready.
+          </h3>
+          <div class="fright">List last updated<br />July 2026</div>
+        </div>
+        <div class="bottom">
+          <span
+            >Personal outreach reference, compiled from direct research. Always
+            confirm current openings on each company's own careers page before
+            applying.</span
+          >
+          <span>© 2026</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+
+      document
+        .querySelectorAll(".card, .step, .portal, .tip")
+        .forEach((el) => io.observe(el));
+    </script>
+  </body>
 </html>
